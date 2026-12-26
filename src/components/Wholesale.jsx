@@ -48,9 +48,10 @@ export function Wholesale() {
 
         <Reveal delay={100}>
           <img
-            src="/assets/familia-lineup.png"
+            src="/assets/familia-lineup.webp"
             alt="Los siete packs de alfajores Marcelo"
             loading="lazy"
+            decoding="async"
             className="w-full rounded-2xl shadow-2xl"
           />
         </Reveal>

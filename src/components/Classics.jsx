@@ -20,7 +20,8 @@ export function Classics() {
         <div className="aspect-[16/9] w-full overflow-hidden">
           <video
             src="/assets/clasicos-wide-loop.mp4"
-            poster="/assets/clasicos-wide.png"
+            poster="/assets/clasicos-wide.webp"
+            preload="metadata"
             autoPlay
             loop
             muted

@@ -16,7 +16,8 @@ export function Hero({ onNavigate }) {
       <video
         ref={videoRef}
         src="/assets/hero-alfajor.mp4"
-        poster="/assets/hero-frame.png"
+        poster="/assets/hero-frame.webp"
+        preload="metadata"
         autoPlay
         loop
         muted

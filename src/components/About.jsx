@@ -13,9 +13,10 @@ export function About() {
         <Reveal>
           <div className="overflow-hidden rounded-2xl bg-ink">
             <img
-              src="/assets/editorial-bite.png"
+              src="/assets/editorial-bite.webp"
               alt="Alfajor Marcelo partido al medio con el dulce de leche estirándose"
               loading="lazy"
+              decoding="async"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
