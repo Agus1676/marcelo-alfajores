@@ -5,11 +5,8 @@ export function useLenis() {
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    // Keep native 60fps momentum scrolling on mobile/touch devices
-    if (prefersReduced || !isFinePointer) return;
-
+    // smoothWheel works on all desktops (including touchscreen laptops)
+    // while syncTouch: false keeps native 60fps momentum scrolling on mobile
     const lenis = new Lenis({
       lerp: 0.09,
       smoothWheel: true,

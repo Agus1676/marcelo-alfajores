@@ -8,8 +8,7 @@ export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' })
     const el = ref.current;
     if (!el) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+    if (typeof IntersectionObserver === 'undefined') {
       setVisible(true);
       return;
     }
@@ -25,14 +24,20 @@ export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' })
     );
     observer.observe(el);
 
-    // Safety fallback so content is never permanently stuck invisible
+    // Ensure elements already in view animate in on the next frame
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 1.1) {
-      setVisible(true);
-      observer.disconnect();
+    let rafId;
+    if (rect.top < window.innerHeight * 1.05) {
+      rafId = requestAnimationFrame(() => {
+        setVisible(true);
+        observer.disconnect();
+      });
     }
 
-    return () => observer.disconnect();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
   return (

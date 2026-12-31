@@ -1,6 +1,16 @@
+import { useEffect, useRef } from 'react';
 import { Reveal } from './Reveal';
 
 export function Classics() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.play().catch(() => {});
+  }, []);
+
   return (
     <section id="clasicos" className="w-full bg-black text-cream">
       {/* Encabezado limpio ARRIBA del video (cero superposición sobre los alfajores) */}
@@ -19,6 +29,7 @@ export function Classics() {
       <div className="relative mx-auto w-full max-w-[1600px] overflow-hidden bg-black">
         <div className="aspect-[16/9] w-full overflow-hidden">
           <video
+            ref={videoRef}
             src="/assets/clasicos-wide-loop.mp4"
             poster="/assets/clasicos-wide.webp"
             preload="metadata"

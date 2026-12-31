@@ -8,7 +8,8 @@ export function Hero({ onNavigate }) {
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause();
+    v.muted = true;
+    v.play().catch(() => {});
   }, []);
 
   return (
